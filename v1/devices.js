@@ -5,6 +5,7 @@ const editButton = document.querySelector(".edit-btn");
 const cancelButton = document.querySelector(".cancel-btn");
 const submitButton = document.querySelector(".submit-btn");
 const dialog = document.querySelector(".device-prompt");
+const editDialog = document.querySelector(".edit-prompt");
 let devices = [
   {
     hostname: "omarchy",
@@ -92,6 +93,13 @@ function main() {
     addButton.addEventListener("click", function (event) {
       event.preventDefault();
       dialog.showModal();
+    });
+  }
+
+  if (editButton) {
+    editButton.addEventListener("click", function (event) {
+      event.preventDefault();
+      editDialog.showModal();
     });
   }
 
