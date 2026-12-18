@@ -36,6 +36,11 @@ body {
   text-align: center;
 }
 
+.edit-btn {
+  text-align: center;
+  width: 150px;
+}
+
 em {
   font-style: italic;
 }
@@ -43,6 +48,10 @@ em {
 footer {
   text-align: center;
   color: #666666;
+}
+
+.form-heading {
+  text-align: center;
 }
 
 .grid {
@@ -64,6 +73,11 @@ h1 {
 h2 {
   margin-bottom: 4px;
   color: #005ea0;
+}
+
+label {
+  display: inline-block;
+  width: 110px;
 }
 
 main {
