@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Hostfolio: Network Inventory Management</title>
-    <link rel="stylesheet" href="styles.css" />
-    <script type="module" src="js/main.js"></script>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="./main.js"></script>
   </head>
   <body>
     <div class="banner">
@@ -13,27 +13,26 @@
         <div class="title">
           <h1>Hostfolio</h1>
         </div>
-        <div class="banner-message">
-        <div class="navigation"></div>
+        <div class="navigation">
+          <nav class="nav">
+            <ul>
+              <li><a href="dashboard.html">Home</a></li>
+              <li><a href="devices.html">Devices</a></li>
+            </ul>
+          </nav>
+        </div>
       </header>
     </div>
     <nav class="nav">
       <ul>
         <li><a href="dashboard.html">Home</a></li>
         <li><a href="devices.html">Devices</a></li>
-        <li><a href="network.html">Network</a></li>
-        <li><a href="services.html">Services</a></li>
       </ul>
     </nav>
     <main>
-      <section class="pane-border">
-        <h2>Devices</h2>
-        <div class="grid">
-          <!--
-          <article class="device"></article>
-          -->
-        </div>
-      </section>
+      <section id="dashboard"></section>
+      <section id="device-controls"></section>
+      <section id="device-inventory"></section>
     </main>
   </body>
 </html>

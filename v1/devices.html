@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hostfolio: Network Inventory Management</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="./devices.js"></script>
+  </head>
+  <body>
+    <div class="banner">
+      <header>
+        <div class="title">
+          <h1>Hostfolio</h1>
+        </div>
+        <div class="navigation">
+          <nav class="nav">
+            <ul>
+              <li><a href="dashboard.html">Home</a></li>
+              <li><a href="devices.html">Devices</a></li>
+            </ul>
+          </nav>
+        </div>
+      </header>
+    </div>
+    <main>
+      <section class="pane-border">
+        <h2>Devices</h2>
+        <div class="grid">
+          <!-- <article class="device-card"> -->
+          <!--   <h3>Hostname</h3> -->
+          <!--   <p>IP Address</p> -->
+          <!--   <p>MAC Address</p> -->
+          <!--   <span></span> -->
+          <!--   <button>Edit Device</button> -->
+          <!-- </article> -->
+          <!-- <article class="device-card"> -->
+          <!--   <h3>Hostname</h3> -->
+          <!--   <p>IP Address</p> -->
+          <!--   <p>MAC Address</p> -->
+          <!--   <span></span> -->
+          <!--   <button>Edit Device</button> -->
+          <!-- </article> -->
+          <!-- <article class="device-card"> -->
+          <!--   <h3>Hostname</h3> -->
+          <!--   <p>IP Address</p> -->
+          <!--   <p>MAC Address</p> -->
+          <!--   <button type="button" class="edit-btn">Edit Device</button> -->
+          <!-- </article> -->
+        </div>
+        <div class="buttons">
+          <button type="button" class="add-btn">Add Device</button>
+        </div>
+      </section>
+      <dialog class="device-prompt">
+        <section class="form-card">
+          <h2>Add new device</h2>
+          <form class="device-form">
+            <p>
+              <label for="hostname">Hostname</label>
+              <input type="text" name="hostname" id="hostname" />
+            </p>
+            <p>
+              <label for="ip">IP Address</label>
+              <input type="text" name="ip" id="ip" />
+            </p>
+            <p>
+              <label for="mac">MAC Address</label>
+              <input type="text" name="mac" id="mac" />
+            </p>
+            <button type="submit" class="submit-btn">Submit</button>
+            <button type="button" class="cancel-btn">Cancel</button>
+          </form>
+        </section>
+      </dialog>
+    </main>
+  </body>
+</html>

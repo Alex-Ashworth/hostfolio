@@ -1,0 +1,98 @@
+* {
+  box-sizing: border-box;
+}
+
+.add-btn {
+  text-align: center;
+  width: 150px;
+}
+
+.banner {
+  display: flex;
+  justify-content: center;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: #1f2937;
+  background-color: #f4f7fb;
+  margin: 0;
+  padding: 16px;
+  line-height: 1.6;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.device-card {
+  padding: 16px;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+em {
+  font-style: italic;
+}
+
+footer {
+  text-align: center;
+  color: #666666;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 100px;
+}
+
+.pane-border h2 {
+  text-align: center;
+  text-decoration: underline;
+}
+
+h1 {
+  margin-bottom: 4px;
+  color: #005ea0;
+}
+
+h2 {
+  margin-bottom: 4px;
+  color: #005ea0;
+}
+
+main {
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+}
+
+.nav {
+  padding: 0.75rem;
+  text-align: center;
+}
+
+.nav ul {
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav li {
+  display: inline-block;
+  margin: 0 0.5rem;
+}
+
+.navigation {
+  display: flex;
+}
+
+.title {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
