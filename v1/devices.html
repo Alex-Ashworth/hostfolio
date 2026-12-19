@@ -24,7 +24,7 @@
       </header>
     </div>
     <main>
-      <section class="pane-border">
+      <section class="pane">
         <h2>Devices</h2>
         <div class="grid">
           <!-- <article class="device-card"> -->
@@ -49,13 +49,13 @@
           <!-- </article> -->
         </div>
         <div class="buttons">
-          <button type="button" class="add-btn">Add Device</button>
+          <button type="button" id="add-btn">Add Device</button>
         </div>
       </section>
-      <dialog class="device-prompt">
-        <section class="form-card">
-          <h2 class="form-heading">Add a new device</h2>
-          <form class="device-form">
+      <dialog id="add" class="device-prompt">
+        <section id="add" class="form-card">
+          <h2 id="add" class="form-heading">Add a new device</h2>
+          <form id="add-form" class="device-form">
             <p>
               <label for="hostname">Hostname:</label>
               <input type="text" name="hostname" id="hostname" />
@@ -68,15 +68,15 @@
               <label for="mac">MAC Address:</label>
               <input type="text" name="mac" id="mac" />
             </p>
-            <button type="submit" class="submit-btn">Submit</button>
-            <button type="button" class="cancel-btn">Cancel</button>
+            <button type="submit" id="add" class="submit-btn">Submit</button>
+            <button type="button" id="add" class="cancel-btn">Cancel</button>
           </form>
         </section>
       </dialog>
-      <dialog class="edit-prompt">
-        <section class="form-card">
-          <h2 class="form-heading">Add a new device</h2>
-          <form class="device-form">
+      <dialog id="edit" class="device-prompt">
+        <section id="edit" class="form-card">
+          <h2 id="edit" class="form-heading">Add a new device</h2>
+          <form id="edit" class="device-form">
             <p>
               <label for="hostname">Hostname:</label>
               <input type="text" name="hostname" id="hostname" />

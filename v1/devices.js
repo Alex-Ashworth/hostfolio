@@ -1,11 +1,5 @@
-const form = document.querySelector(".device-form");
-const grid = document.querySelector(".grid");
-const addButton = document.querySelector(".add-btn");
-const editButton = document.querySelector(".edit-btn");
-const cancelButton = document.querySelector(".cancel-btn");
-const submitButton = document.querySelector(".submit-btn");
-const dialog = document.querySelector(".device-prompt");
-const editDialog = document.querySelector(".edit-prompt");
+import { saveStorage, storageKeyExists } from "./utils/storage.js";
+
 let devices = [
   {
     hostname: "omarchy",
@@ -27,6 +21,18 @@ let devices = [
   },
 ];
 
+const grid = document.querySelector(".grid");
+const addButton = document.querySelector("#add-btn");
+
+const addForm = document.querySelector("#add.device-form");
+const addDialog = document.querySelector("#add.device-prompt");
+const cancelButton = document.querySelector("#add.cancel-btn");
+const submitButton = document.querySelector("#add.submit-btn");
+
+const editForm = document.querySelector("#edit.device-form");
+const editDialog = document.querySelector("#edit.device-prompt");
+const editSubmitButton = document.querySelector("#edit.submit-btn");
+
 // Push new device onto array
 function addDevice() {
   const hostname = document.querySelector("#hostname").value;
@@ -34,7 +40,7 @@ function addDevice() {
   const mac = document.querySelector("#mac").value;
   const id = crypto.randomUUID();
   devices.push({ hostname: hostname, ip: ip, mac: mac, id: id });
-  saveStorage();
+  saveStorage("devices", devices);
 }
 
 function editDevice() {}
@@ -44,7 +50,6 @@ function renderDevices(devices) {
   devices.forEach((device) => {
     const card = grid.appendChild(document.createElement("article"));
     card.classList.add("device-card");
-
     card.appendChild(document.createElement("h3")).textContent =
       device.hostname;
     card.appendChild(document.createElement("p")).textContent = device.ip;
@@ -59,20 +64,12 @@ function renderDevices(devices) {
   });
 }
 
-function checkStorage() {
-  if (localStorage.getItem("devices") !== null) {
+function init() {
+  if (storageKeyExists("devices")) {
     devices = JSON.parse(localStorage.getItem("devices"));
   }
-}
-
-function saveStorage() {
-  localStorage.setItem("devices", JSON.stringify(devices));
-}
-
-function init() {
-  checkStorage();
   renderDevices(devices);
-  saveStorage();
+  saveStorage("devices", devices);
 }
 
 // Event listeners in main
@@ -96,12 +93,12 @@ function main() {
     });
   }
 
-  if (editButton) {
-    editButton.addEventListener("click", function (event) {
-      event.preventDefault();
-      editDialog.showModal();
-    });
-  }
+  // if (editButton) {
+  //   editButton.addEventListener("click", function (event) {
+  //     event.preventDefault();
+  //     editDialog.showModal();
+  //   });
+  // }
 
   if (cancelButton) {
     cancelButton.addEventListener("click", function (event) {
@@ -109,6 +106,14 @@ function main() {
       dialog.close();
       form.reset();
     });
+  }
+
+  grid.addEventListener("click", (event) => {
+    if (event.target.matches(".edit-btn")) {
+      event.preventDefault();
+      editDialog.showModal();
+
+    }
   }
 }
 
