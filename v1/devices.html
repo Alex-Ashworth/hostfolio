@@ -53,8 +53,8 @@
         </div>
       </section>
       <dialog id="add" class="device-prompt">
-        <section id="add" class="form-card">
-          <h2 id="add" class="form-heading">Add a new device</h2>
+        <section class="form-card">
+          <h2 class="form-heading">Add a new device</h2>
           <form id="add-form" class="device-form">
             <p>
               <label for="hostname">Hostname:</label>
@@ -68,28 +68,40 @@
               <label for="mac">MAC Address:</label>
               <input type="text" name="mac" id="mac" />
             </p>
-            <button type="submit" id="add" class="submit-btn">Submit</button>
-            <button type="button" id="add" class="cancel-btn">Cancel</button>
+            <button type="submit" class="submit-btn">Submit</button>
+            <button type="button" class="cancel-btn">Cancel</button>
           </form>
         </section>
       </dialog>
       <dialog id="edit" class="device-prompt">
-        <section id="edit" class="form-card">
-          <h2 id="edit" class="form-heading">Add a new device</h2>
-          <form id="edit" class="device-form">
+        <section class="form-card">
+          <h2 class="form-heading">Edit device</h2>
+          <form id="edit-form" class="device-form">
             <p>
-              <label for="hostname">Hostname:</label>
-              <input type="text" name="hostname" id="hostname" />
+              <label for="edit-hostname">Hostname:</label>
+              <input type="text" name="hostname" id="edit-hostname" />
             </p>
             <p>
-              <label for="ip">IP Address:</label>
-              <input type="text" name="ip" id="ip" />
+              <label for="edit-ip">IP Address:</label>
+              <input type="text" name="ip" id="edit-ip" />
             </p>
             <p>
-              <label for="mac">MAC Address:</label>
-              <input type="text" name="mac" id="mac" />
+              <label for="edit-mac">MAC Address:</label>
+              <input type="text" name="mac" id="edit-mac" />
             </p>
             <button type="submit" class="submit-btn">Submit</button>
+            <button type="button" class="cancel-btn">Cancel</button>
+          </form>
+        </section>
+      </dialog>
+      <dialog id="delete" class="device-prompt">
+        <section class="form-card">
+          <h2 class="form-heading">
+            Are you sure you want to delete this device?
+          </h2>
+          <h4 class="device-heading"></h4>
+          <form id="delete-form" class="device-form">
+            <button type="submit" class="submit-btn">Confirm</button>
             <button type="button" class="cancel-btn">Cancel</button>
           </form>
         </section>

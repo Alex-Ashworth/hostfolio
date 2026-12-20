@@ -2,7 +2,7 @@
   box-sizing: border-box;
 }
 
-.add-btn {
+#add-btn {
   text-align: center;
   width: 150px;
 }
@@ -60,7 +60,7 @@ footer {
   gap: 100px;
 }
 
-.pane-border h2 {
+.pane h2 {
   text-align: center;
   text-decoration: underline;
 }
