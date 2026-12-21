@@ -1,5 +1,5 @@
 import { loadStorage, saveStorage, storageKeyExists } from "./utils/storage.js";
-import { isValidIP, isValidMAC } from "./utils/validators.js"
+import { isValidIP, isValidMAC } from "./utils/validators.js";
 
 let devices = [
   {
@@ -43,12 +43,14 @@ function addDevice() {
   const ip = addForm.elements.ip.value;
   const mac = addForm.elements.mac.value;
   if (!isValidIP(ip)) {
-    console.log("Invalid IP Address");
-    return
+    addForm.elements.ip.setCustomValidity("Invalid IP Address");
+    addForm.elements.ip.reportValidity();
+    return;
   }
   if (!isValidMAC(mac)) {
-    console.log("Invalid MAC Address");
-    return
+    addForm.elements.mac.setCustomValidity("Invalid MAC Address");
+    addForm.elements.mac.reportValidity();
+    return;
   }
   const id = crypto.randomUUID();
   devices.push({ hostname: hostname, ip: ip, mac: mac, id: id });
@@ -153,6 +155,23 @@ function main() {
     event.preventDefault();
     const selectedId = editForm.dataset.id;
     const device = devices.find((device) => device.id === selectedId);
+
+    if (!isValidIP(device.ip)) {
+      editForm.elements.ip.setCustomValidity("Invalid IP Address");
+      editForm.elements.ip.reportValidity();
+      return;
+    } else {
+      editForm.elements.ip.setCustomValidity("");
+    }
+
+    if (!isValidMAC(device.mac)) {
+      editForm.elements.mac.value.setCustomValidity("Invalid MAC Address");
+      editForm.elements.mac.reportValidity();
+      return;
+    } else {
+      editForm.elements.mac.setCustomValidity("");
+    }
+
     device.hostname = editForm.hostname.value;
     device.ip = editForm.ip.value;
     device.mac = editForm.mac.value;
