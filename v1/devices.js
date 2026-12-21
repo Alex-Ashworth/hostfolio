@@ -1,4 +1,5 @@
 import { loadStorage, saveStorage, storageKeyExists } from "./utils/storage.js";
+import { isValidIP, isValidMAC } from "./utils/validators.js"
 
 let devices = [
   {
@@ -41,6 +42,14 @@ function addDevice() {
   const hostname = addForm.elements.hostname.value;
   const ip = addForm.elements.ip.value;
   const mac = addForm.elements.mac.value;
+  if (!isValidIP(ip)) {
+    console.log("Invalid IP Address");
+    return
+  }
+  if (!isValidMAC(mac)) {
+    console.log("Invalid MAC Address");
+    return
+  }
   const id = crypto.randomUUID();
   devices.push({ hostname: hostname, ip: ip, mac: mac, id: id });
   saveStorage("devices", devices);
