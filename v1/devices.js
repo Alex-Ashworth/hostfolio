@@ -37,24 +37,28 @@ const editForm = document.querySelector("#edit-form");
 const editDialog = document.querySelector("#edit");
 const editCancelButton = editForm.querySelector(".cancel-btn");
 
-// Push new device onto array
+// Device functions
 function addDevice() {
   const hostname = addForm.elements.hostname.value;
   const ip = addForm.elements.ip.value;
   const mac = addForm.elements.mac.value;
+
   if (!isValidIP(ip)) {
     addForm.elements.ip.setCustomValidity("Invalid IP Address");
     addForm.elements.ip.reportValidity();
-    return;
+    return false;
   }
+
   if (!isValidMAC(mac)) {
     addForm.elements.mac.setCustomValidity("Invalid MAC Address");
     addForm.elements.mac.reportValidity();
-    return;
+    return false;
   }
+
   const id = crypto.randomUUID();
   devices.push({ hostname: hostname, ip: ip, mac: mac, id: id });
   saveStorage("devices", devices);
+  return true;
 }
 
 function editDevice(selectedId) {
@@ -71,13 +75,13 @@ function deleteDevice(selectedId) {
   renderDeleteForm(device);
 }
 
+// Render functions
 function renderDeleteForm(device) {
   deleteForm.dataset.id = device.id;
   deleteDialog.querySelector("h4").textContent = device.hostname;
   deleteDialog.showModal();
 }
 
-// Render device cards from array data
 function renderDevices(devices) {
   grid.replaceChildren();
   devices.forEach((device) => {
@@ -113,17 +117,63 @@ function init() {
   saveStorage("devices", devices);
 }
 
-// Event listeners
+// Event handlers
+function handleAddSubmit(event) {
+  event.preventDefault();
+  if (!addDevice()) {
+    return;
+  }
+  addDialog.close();
+  addForm.reset();
+  renderDevices(devices);
+}
+
+function handleDeleteSubmit(event) {
+  event.preventDefault();
+  const selectedId = deleteForm.dataset.id;
+  devices = devices.filter((device) => device.id !== selectedId);
+  saveStorage("devices", devices);
+  deleteDialog.close();
+  deleteForm.reset();
+  renderDevices(devices);
+}
+
+function handleEditSubmit(event) {
+  event.preventDefault();
+  const selectedId = editForm.dataset.id;
+  const device = devices.find((device) => device.id === selectedId);
+
+  if (!isValidIP(editForm.ip.value)) {
+    editForm.elements.ip.setCustomValidity("Invalid IP Address");
+    editForm.elements.ip.reportValidity();
+    return;
+  }
+
+  if (!isValidMAC(editForm.mac.value)) {
+    editForm.elements.mac.setCustomValidity("Invalid MAC Address");
+    editForm.elements.mac.reportValidity();
+    return;
+  }
+
+  device.hostname = editForm.hostname.value;
+  device.ip = editForm.ip.value;
+  device.mac = editForm.mac.value;
+  saveStorage("devices", devices);
+  editDialog.close();
+  editForm.reset();
+  renderDevices(devices);
+}
+
+function handleValidationReset(event) {
+  event.target.setCustomValidity("");
+}
+
+//
 function main() {
   init();
 
-  addForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-    addDevice();
-    addDialog.close();
-    addForm.reset();
-    renderDevices(devices);
-  });
+  addForm.addEventListener("submit", handleAddSubmit);
+  addForm.addEventListener("input", handleValidationReset);
 
   addButton.addEventListener("click", () => {
     addDialog.showModal();
@@ -134,52 +184,15 @@ function main() {
     addForm.reset();
   });
 
-  deleteForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const selectedId = deleteForm.dataset.id;
-    console.log(devices);
-    devices = devices.filter((device) => device.id !== selectedId);
-    saveStorage("devices", devices);
-    deleteDialog.close();
-    deleteForm.reset();
-    console.log(devices);
-    renderDevices(devices);
-  });
+  deleteForm.addEventListener("submit", handleDeleteSubmit);
 
   deleteCancelButton.addEventListener("click", () => {
     deleteDialog.close();
     deleteForm.reset();
   });
 
-  editForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const selectedId = editForm.dataset.id;
-    const device = devices.find((device) => device.id === selectedId);
-
-    if (!isValidIP(device.ip)) {
-      editForm.elements.ip.setCustomValidity("Invalid IP Address");
-      editForm.elements.ip.reportValidity();
-      return;
-    } else {
-      editForm.elements.ip.setCustomValidity("");
-    }
-
-    if (!isValidMAC(device.mac)) {
-      editForm.elements.mac.value.setCustomValidity("Invalid MAC Address");
-      editForm.elements.mac.reportValidity();
-      return;
-    } else {
-      editForm.elements.mac.setCustomValidity("");
-    }
-
-    device.hostname = editForm.hostname.value;
-    device.ip = editForm.ip.value;
-    device.mac = editForm.mac.value;
-    saveStorage("devices", devices);
-    editDialog.close();
-    editForm.reset();
-    renderDevices(devices);
-  });
+  editForm.addEventListener("submit", handleEditSubmit);
+  editForm.addEventListener("input", handleValidationReset);
 
   editCancelButton.addEventListener("click", () => {
     editDialog.close();
