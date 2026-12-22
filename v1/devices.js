@@ -124,7 +124,6 @@ function handleAddSubmit(event) {
     return;
   }
   addDialog.close();
-  handleFormReset();
   renderDevices(devices);
 }
 
@@ -167,7 +166,7 @@ function handleValidationReset(event) {
 }
 
 function handleFormReset(event) {
-  form.querySelectorAll("input").forEach((input) => {
+  event.target.querySelectorAll("input").forEach((input) => {
     input.setCustomValidity("");
   });
 }
@@ -178,6 +177,7 @@ function main() {
 
   addForm.addEventListener("submit", handleAddSubmit);
   addForm.addEventListener("input", handleValidationReset);
+  addForm.addEventListener("reset", handleFormReset);
 
   addButton.addEventListener("click", () => {
     addDialog.showModal();
@@ -189,7 +189,6 @@ function main() {
 
   addDialog.addEventListener("close", () => {
     addForm.reset();
-    handleFormReset();
   });
 
   deleteForm.addEventListener("submit", handleDeleteSubmit);
@@ -200,11 +199,11 @@ function main() {
 
   deleteDialog.addEventListener("close", () => {
     deleteForm.reset();
-    handleFormReset();
   });
 
   editForm.addEventListener("submit", handleEditSubmit);
   editForm.addEventListener("input", handleValidationReset);
+  editForm.addEventListener("reset", handleFormReset);
 
   editCancelButton.addEventListener("click", () => {
     editDialog.close();
@@ -212,7 +211,6 @@ function main() {
 
   editDialog.addEventListener("close", () => {
     editForm.reset();
-    handleFormReset();
   });
 
   grid.addEventListener("click", (event) => {
