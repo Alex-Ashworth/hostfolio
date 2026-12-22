@@ -124,7 +124,7 @@ function handleAddSubmit(event) {
     return;
   }
   addDialog.close();
-  addForm.reset();
+  handleFormReset();
   renderDevices(devices);
 }
 
@@ -134,7 +134,6 @@ function handleDeleteSubmit(event) {
   devices = devices.filter((device) => device.id !== selectedId);
   saveStorage("devices", devices);
   deleteDialog.close();
-  deleteForm.reset();
   renderDevices(devices);
 }
 
@@ -160,12 +159,17 @@ function handleEditSubmit(event) {
   device.mac = editForm.mac.value;
   saveStorage("devices", devices);
   editDialog.close();
-  editForm.reset();
   renderDevices(devices);
 }
 
 function handleValidationReset(event) {
   event.target.setCustomValidity("");
+}
+
+function handleFormReset(event) {
+  form.querySelectorAll("input").forEach((input) => {
+    input.setCustomValidity("");
+  });
 }
 
 //
@@ -181,14 +185,22 @@ function main() {
 
   addCancelButton.addEventListener("click", () => {
     addDialog.close();
+  });
+
+  addDialog.addEventListener("close", () => {
     addForm.reset();
+    handleFormReset();
   });
 
   deleteForm.addEventListener("submit", handleDeleteSubmit);
 
   deleteCancelButton.addEventListener("click", () => {
     deleteDialog.close();
+  });
+
+  deleteDialog.addEventListener("close", () => {
     deleteForm.reset();
+    handleFormReset();
   });
 
   editForm.addEventListener("submit", handleEditSubmit);
@@ -196,7 +208,11 @@ function main() {
 
   editCancelButton.addEventListener("click", () => {
     editDialog.close();
+  });
+
+  editDialog.addEventListener("close", () => {
     editForm.reset();
+    handleFormReset();
   });
 
   grid.addEventListener("click", (event) => {
