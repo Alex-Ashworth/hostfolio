@@ -42,6 +42,12 @@ body {
   align-items: center;
   gap: 8px;
 }
+
+.device-form label {
+  display: inline-block;
+  width: 110px;
+}
+
 .edit-btn {
   text-align: center;
   width: 150px;
@@ -71,6 +77,12 @@ footer {
   text-decoration: underline;
 }
 
+header {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  width: 100%;
+}
+
 h1 {
   margin-bottom: 4px;
   color: #005ea0;
@@ -79,11 +91,6 @@ h1 {
 h2 {
   margin-bottom: 4px;
   color: #005ea0;
-}
-
-label {
-  display: inline-block;
-  width: 110px;
 }
 
 main {
@@ -109,10 +116,27 @@ main {
 
 .navigation {
   display: flex;
+  justify-content: center;
+  align-items: center;
+  grid-column: 2;
+  grid-row: 2;
+}
+
+.search-container {
+  display: flex;
+  justify-content: right;
+  gap: 8px;
+  grid-column: 3;
+  grid-row: 1;
+}
+
+#search-input {
 }
 
 .title {
   display: flex;
   justify-content: center;
   align-items: center;
+  grid-column: 2;
+  grid-row: 1;
 }
