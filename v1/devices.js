@@ -55,6 +55,12 @@ function addDevice() {
     return false;
   }
 
+  if (devices.some((device) => device.ip === ip)) {
+    addForm.elements.ip.setCustomValidity("Duplicate IP Address not allowed");
+    addForm.elements.ip.reportValidity();
+    return false;
+  }
+
   const id = crypto.randomUUID();
   devices.push({ hostname: hostname, ip: ip, mac: mac, id: id });
   saveStorage("devices", devices);
@@ -151,6 +157,16 @@ function handleEditSubmit(event) {
     editForm.elements.mac.setCustomValidity("Invalid MAC Address");
     editForm.elements.mac.reportValidity();
     return;
+  }
+
+  if (
+    devices.some(
+      (device) => device.id !== selectedId && editForm.ip.value === device.ip,
+    )
+  ) {
+    editForm.elements.ip.setCustomValidity("Duplicate IP Address not allowed");
+    editForm.elements.ip.reportValidity();
+    return false;
   }
 
   device.hostname = editForm.hostname.value;
