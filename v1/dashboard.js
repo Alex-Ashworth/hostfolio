@@ -6,7 +6,6 @@ const searchOutput = document.querySelector("#search-output");
 
 function handleSearch(event) {
   const search = searchInput.value.trim().toLowerCase();
-  console.log(search);
   if (!search) {
     searchOutput.replaceChildren();
     return;
@@ -17,7 +16,6 @@ function handleSearch(event) {
       device.ip.includes(search) ||
       device.mac.toLowerCase().includes(search),
   );
-  console.log(results);
   renderSearch(results);
 }
 
