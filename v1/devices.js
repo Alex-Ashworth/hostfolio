@@ -39,9 +39,9 @@ const editCancelButton = editForm.querySelector(".cancel-btn");
 
 // Device functions
 function addDevice() {
-  const hostname = addForm.elements.hostname.value;
-  const ip = addForm.elements.ip.value;
-  const mac = addForm.elements.mac.value;
+  const hostname = addForm.elements.hostname.value.trim();
+  const ip = addForm.elements.ip.value.trim();
+  const mac = addForm.elements.mac.value.trim();
 
   if (!isValidHostname(hostname)) {
     addForm.elements.hostname.setCustomValidity("Hostname can't be empty");
@@ -69,9 +69,9 @@ function addDevice() {
 
   const id = crypto.randomUUID();
   devices.push({
-    hostname: hostname.trim(),
-    ip: ip.trim(),
-    mac: mac.trim(),
+    hostname: hostname,
+    ip: ip,
+    mac: mac,
     id: id,
   });
   saveStorage("devices", devices);

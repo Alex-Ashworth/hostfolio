@@ -1,5 +1,6 @@
 export function isValidHostname(hostname) {
-  return hostname.trim() !== "";
+  // return hostname.trim() !== "";
+  // no spaces, no leading or trailing hyphen, no underscores at all
 }
 
 export function isValidIP(ip) {
