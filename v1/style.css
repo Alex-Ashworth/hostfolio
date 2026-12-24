@@ -29,11 +29,20 @@ body {
   align-items: center;
 }
 
+.edit-btn,
+.delete-btn {
+  text-align: center;
+  width: auto;
+}
+
 .device-card {
   padding: 16px;
   justify-content: center;
   align-items: center;
   text-align: center;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
 }
 
 #device-counter {
@@ -46,11 +55,6 @@ body {
 .device-form label {
   display: inline-block;
   width: 110px;
-}
-
-.edit-btn {
-  text-align: center;
-  width: 150px;
 }
 
 em {
@@ -70,6 +74,7 @@ footer {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 100px;
+  padding: 24px;
 }
 
 .pane h2 {
