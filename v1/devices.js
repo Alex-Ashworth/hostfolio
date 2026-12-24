@@ -3,7 +3,7 @@ import { isValidIP, isValidMAC } from "./utils/validators.js";
 
 let devices = [
   {
-    hostname: "omarchy",
+    hostname: "Omarchy",
     ip: "192.168.1.89",
     mac: "a8:a1:59:25:e5:1f",
     id: crypto.randomUUID(),
