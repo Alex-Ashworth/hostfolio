@@ -1,5 +1,5 @@
 import { loadStorage, saveStorage, storageKeyExists } from "./utils/storage.js";
-import { isValidIP, isValidMAC } from "./utils/validators.js";
+import { isValidHostname, isValidIP, isValidMAC } from "./utils/validators.js";
 
 let devices = [
   {
@@ -43,6 +43,12 @@ function addDevice() {
   const ip = addForm.elements.ip.value;
   const mac = addForm.elements.mac.value;
 
+  if (!isValidHostname(hostname)) {
+    addForm.elements.hostname.setCustomValidity("Hostname can't be empty");
+    addForm.elements.hostname.reportValidity();
+    return false;
+  }
+
   if (!isValidIP(ip)) {
     addForm.elements.ip.setCustomValidity("Invalid IP Address");
     addForm.elements.ip.reportValidity();
@@ -62,7 +68,12 @@ function addDevice() {
   }
 
   const id = crypto.randomUUID();
-  devices.push({ hostname: hostname, ip: ip, mac: mac, id: id });
+  devices.push({
+    hostname: hostname.trim(),
+    ip: ip.trim(),
+    mac: mac.trim(),
+    id: id,
+  });
   saveStorage("devices", devices);
   return true;
 }
@@ -147,6 +158,12 @@ function handleEditSubmit(event) {
   const selectedId = editForm.dataset.id;
   const device = devices.find((device) => device.id === selectedId);
 
+  if (!isValidHostname(editForm.hostname.value)) {
+    editForm.elements.hostname.setCustomValidity("Hostname can't be empty");
+    editForm.elements.hostname.reportValidity();
+    return;
+  }
+
   if (!isValidIP(editForm.ip.value)) {
     editForm.elements.ip.setCustomValidity("Invalid IP Address");
     editForm.elements.ip.reportValidity();
@@ -169,9 +186,9 @@ function handleEditSubmit(event) {
     return false;
   }
 
-  device.hostname = editForm.hostname.value;
-  device.ip = editForm.ip.value;
-  device.mac = editForm.mac.value;
+  device.hostname = editForm.hostname.value.trim();
+  device.ip = editForm.ip.value.trim();
+  device.mac = editForm.mac.value.trim();
   saveStorage("devices", devices);
   editDialog.close();
   renderDevices(devices);
