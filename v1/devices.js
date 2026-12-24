@@ -44,7 +44,7 @@ function addDevice() {
   const mac = addForm.elements.mac.value.trim();
 
   if (!isValidHostname(hostname)) {
-    addForm.elements.hostname.setCustomValidity("Hostname can't be empty");
+    addForm.elements.hostname.setCustomValidity("Invalid hostname");
     addForm.elements.hostname.reportValidity();
     return false;
   }
@@ -159,7 +159,7 @@ function handleEditSubmit(event) {
   const device = devices.find((device) => device.id === selectedId);
 
   if (!isValidHostname(editForm.hostname.value)) {
-    editForm.elements.hostname.setCustomValidity("Hostname can't be empty");
+    editForm.elements.hostname.setCustomValidity("Invalid hostname");
     editForm.elements.hostname.reportValidity();
     return;
   }
