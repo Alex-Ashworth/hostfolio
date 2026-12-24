@@ -22,8 +22,13 @@
           </nav>
         </div>
         <div class="search-container">
-          <label for="device-search">Seach devices</label>
-          <input type="search" id="search-input" />
+          <input
+            type="search"
+            id="search-input"
+            aria-label="Search devices"
+            placeholder="Search device list.."
+          />
+          <ul id="search-output"></ul>
         </div>
       </header>
     </div>
