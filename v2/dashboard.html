@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hostfolio: Network Inventory Management</title>
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="./dashboard.js"></script>
+  </head>
+  <body>
+    <div class="banner">
+      <header class="site-header">
+        <div class="title">
+          <h1>Hostfolio</h1>
+        </div>
+        <div class="navigation">
+          <nav class="nav">
+            <ul>
+              <li><a href="dashboard.html">Home</a></li>
+              <li><a href="devices.html">Devices</a></li>
+            </ul>
+          </nav>
+        </div>
+        <div class="search-container">
+          <input
+            type="search"
+            id="search-input"
+            aria-label="Search devices"
+            placeholder="Search device list.."
+          />
+          <ul id="search-output"></ul>
+        </div>
+      </header>
+    </div>
+    <main>
+      <div>
+        <section id="dashboard" class="pane">
+          <h2>Dashboard</h2>
+          <div id="device-counter" class="pane-content">
+            <p id="counter-msg">Total Devices:</p>
+            <p id="counter"></p>
+          </div>
+        </section>
+      </div>
+      <section id="device-controls" class="pane"></section>
+      <section id="device-inventory" class="pane"></section>
+    </main>
+  </body>
+</html>
