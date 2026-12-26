@@ -3,9 +3,21 @@ import { loadStorage } from "./utils/storage.js";
 const devices = loadStorage("devices") ?? [];
 const searchInput = document.querySelector("#search-input");
 const searchOutput = document.querySelector("#search-output");
+const searchBox = document.querySelector(".search-container");
+
+function clearSearch() {
+  searchInput.value = searchInput.defaultValue;
+  searchOutput.replaceChildren();
+}
+
+function handleOutsideClick(event) {
+  if (!searchBox.contains(event.target)) {
+    clearSearch();
+  }
+}
 
 function handleSearch(event) {
-  const search = searchInput.value.trim().toLowerCase();
+  const search = event.target.value.trim().toLowerCase();
   if (!search) {
     searchOutput.replaceChildren();
     return;
@@ -39,7 +51,12 @@ function renderSearch(results) {
 // Return an empty array instead of null if no devices
 function main() {
   document.querySelector("#counter").textContent = devices.length;
-
+  document.addEventListener("click", handleOutsideClick);
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      clearSearch();
+    }
+  });
   searchInput.addEventListener("input", handleSearch);
 }
 
