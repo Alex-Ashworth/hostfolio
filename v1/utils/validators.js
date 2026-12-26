@@ -1,7 +1,7 @@
 export function isValidHostname(hostname) {
   // return hostname.trim() !== "";
   // no spaces, no leading or trailing hyphen, no underscores at all, max 253 char for DNS, 1-63 char per label
-  if (hostname.length >= 253) {
+  if (hostname.length > 253) {
     return false;
   }
   const labels = hostname.split(".");
@@ -11,8 +11,6 @@ export function isValidHostname(hostname) {
       /^[a-z0-9-]+$/i.test(label) &&
       !label.startsWith("-") &&
       !label.endsWith("-") &&
-      !label.includes("_") &&
-      !label.includes(" ") &&
       label.length <= 63,
   );
 }

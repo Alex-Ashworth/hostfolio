@@ -174,38 +174,37 @@ function handleEditSubmit(event) {
   event.preventDefault();
   const selectedId = editForm.dataset.id;
   const device = devices.find((device) => device.id === selectedId);
+  const hostname = editForm.hostname.value.trim();
+  const ip = editForm.ip.value.trim();
+  const mac = editForm.mac.value.trim();
 
-  if (!isValidHostname(editForm.hostname.value)) {
+  if (!isValidHostname(hostname)) {
     editForm.elements.hostname.setCustomValidity("Invalid hostname");
     editForm.elements.hostname.reportValidity();
     return;
   }
 
-  if (!isValidIP(editForm.ip.value)) {
+  if (!isValidIP(ip)) {
     editForm.elements.ip.setCustomValidity("Invalid IP Address");
     editForm.elements.ip.reportValidity();
     return;
   }
 
-  if (!isValidMAC(editForm.mac.value)) {
+  if (!isValidMAC(mac)) {
     editForm.elements.mac.setCustomValidity("Invalid MAC Address");
     editForm.elements.mac.reportValidity();
     return;
   }
 
-  if (
-    devices.some(
-      (device) => device.id !== selectedId && editForm.ip.value === device.ip,
-    )
-  ) {
+  if (devices.some((device) => device.id !== selectedId && ip === device.ip)) {
     editForm.elements.ip.setCustomValidity("Duplicate IP Address not allowed");
     editForm.elements.ip.reportValidity();
     return false;
   }
 
-  device.hostname = editForm.hostname.value.trim();
-  device.ip = editForm.ip.value.trim();
-  device.mac = editForm.mac.value.trim();
+  device.hostname = hostname;
+  device.ip = ip;
+  device.mac = mac;
   saveStorage("devices", devices);
   editDialog.close();
   renderDevices(devices);
