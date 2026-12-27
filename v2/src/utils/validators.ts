@@ -1,3 +1,5 @@
+import type { Device } from "../models/device.js";
+
 export function isValidHostname(hostname: string): boolean {
   if (hostname.length > 253) {
     return false;
@@ -28,4 +30,23 @@ export function isValidMAC(mac: string): boolean {
   return (
     octets.length === 6 && octets.every((octet) => /^[0-9a-f]{2}$/i.test(octet))
   );
+}
+
+export function isDevice(value: unknown): value is Device {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    "hostname" in value &&
+    typeof value.hostname === "string" &&
+    "ip" in value &&
+    typeof value.ip === "string" &&
+    "mac" in value &&
+    typeof value.mac === "string" &&
+    "id" in value &&
+    typeof value.id === "string"
+  );
+}
+
+export function isDeviceArray(value: unknown): value is Device[] {
+  return Array.isArray(value) && value.every(isDevice);
 }
