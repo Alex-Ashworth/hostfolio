@@ -3,7 +3,8 @@
 }
 
 #add-btn,
-#export-btn {
+#export-btn,
+#import-btn {
   text-align: center;
   width: 150px;
 }
@@ -24,7 +25,8 @@ body {
   line-height: 1.6;
 }
 
-.buttons {
+.buttons,
+#import-form {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -35,6 +37,15 @@ body {
 .delete-btn {
   text-align: center;
   width: auto;
+}
+
+.details-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: #005ea0;
+  cursor: pointer;
 }
 
 .device-card {
@@ -54,10 +65,14 @@ body {
   gap: 8px;
 }
 
-#device-dialog {
+#device-dialog,
+#import {
   border: 2px solid #005ea0;
   border-radius: 10px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+#device-dialog {
   height: 35%;
   width: 30%;
 }
@@ -81,12 +96,46 @@ body {
   background-color: #ffaeae;
 }
 
-#dd-title {
+#dd-title,
+#import .confirm-heading {
   margin: 0;
-  padding: 0 2rem 0.75rem;
+  padding-bottom: 0.75rem;
   border-bottom: 2px solid currentColor;
   color: #005ea0;
   text-align: center;
+  overflow-wrap: anywhere;
+}
+
+#dd-title {
+  padding-inline: 2rem;
+}
+
+#import {
+  width: min(32rem, 92%);
+  padding: clamp(1rem, 4vw, 1.5rem);
+}
+
+#import .confirm-heading {
+  font-size: 1.25rem;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+#import .confirm-info {
+  margin-bottom: 1.25rem;
+}
+
+#import .confirm-info,
+#import-error {
+  display: block;
+  color: #b42318;
+  font-style: italic;
+  text-align: center;
+  text-wrap: balance;
+}
+
+#import-error:not(:empty) {
+  margin-top: 0.75rem;
   overflow-wrap: anywhere;
 }
 
@@ -106,11 +155,30 @@ body {
   color: #3089c7;
 }
 
-#dd-info-list {
+#dd-info-list,
+#counter-container {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
   gap: 1.25rem 3rem;
   margin: 0;
+}
+
+#counter-container {
+  width: fit-content;
+  max-width: 100%;
+  grid-template-columns: minmax(0, auto) max-content;
+  column-gap: clamp(1rem, 6vw, 3rem);
+  margin: 1.5rem auto;
+}
+
+#counter-container dt {
+  font-weight: bold;
+  color: #005ea0;
+}
+
+#counter-container dd {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 
 #dd-info-list dt {
@@ -118,7 +186,8 @@ body {
   color: #c4e1f6;
 }
 
-#dd-info-list dd {
+#dd-info-list dd,
+#counter-container dd {
   margin: 0;
   overflow-wrap: anywhere;
 }
@@ -161,7 +230,6 @@ footer {
 
 .pane h2 {
   text-align: center;
-  text-decoration: underline;
 }
 
 header {

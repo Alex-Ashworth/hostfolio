@@ -8,7 +8,8 @@ import {
   isValidIP,
   isValidMAC,
 } from "./utils/validators.js";
-import { exportDevices } from "./utils/json.js";
+import { importDevices, exportDevices } from "./utils/json.js";
+import { showDeviceDetails } from "./components/deviceDetails.js";
 
 const grid = requireElement<HTMLDivElement>(".grid");
 const addButton = requireElement<HTMLButtonElement>("#add-btn");
@@ -29,6 +30,17 @@ const editDialog = requireElement<HTMLDialogElement>("#edit");
 const editCancelButton = requireElement<HTMLButtonElement>("#edit .cancel-btn");
 
 const exportButton = requireElement<HTMLButtonElement>("#export-btn");
+
+const importForm = requireElement<HTMLFormElement>("#import-form");
+const importButton = requireElement<HTMLButtonElement>("#import-btn");
+const importDialog = requireElement<HTMLDialogElement>("#import");
+const importCancelButton = requireElement<HTMLButtonElement>(
+  "#import .cancel-btn",
+);
+
+const fileInput = requireElement<HTMLInputElement>("#file-input");
+let pendingImport: Device[] | null = null;
+const errorOutput = requireElement<HTMLSpanElement>("#import-error");
 
 let devices = loadInventory();
 // Device functions
@@ -62,12 +74,6 @@ function addDevice(): boolean {
     return false;
   }
 
-  if (isDuplicate(devices, "mac", normalizedMac)) {
-    mac.setCustomValidity("Duplicate MAC Address not allowed");
-    mac.reportValidity();
-    return false;
-  }
-
   const id = crypto.randomUUID();
   devices.push({
     hostname: hostname.value.trim(),
@@ -79,20 +85,8 @@ function addDevice(): boolean {
   return true;
 }
 
-function deleteDevice(selectedId: Device["id"]) {
-  const device = devices.find((device: Device) => device.id === selectedId);
-  if (device === undefined) {
-    return;
-  }
-  renderDeleteForm(device);
-}
-
-function editDevice(selectedId: Device["id"]) {
-  const device = devices.find((device) => device.id === selectedId);
-  if (device === undefined) {
-    return;
-  }
-  editForm.dataset.id = selectedId;
+function editDevice(device: Device) {
+  editForm.dataset.id = device.id;
   editForm.hostname.value = device.hostname;
   editForm.ip.value = device.ip;
   editForm.mac.value = device.mac;
@@ -113,8 +107,12 @@ function renderDevices(devices: Device[]): void {
     const card = grid.appendChild(document.createElement("article"));
     card.classList.add("device-card");
     card.dataset.id = device.id;
-    card.appendChild(document.createElement("h3")).textContent =
-      device.hostname;
+    const deviceHeading = card.appendChild(document.createElement("h3"));
+    const deviceButton = deviceHeading.appendChild(
+      document.createElement("button"),
+    );
+    deviceButton.classList.add("details-btn");
+    deviceButton.textContent = device.hostname;
     card.appendChild(document.createElement("p")).textContent = device.ip;
     card.appendChild(document.createElement("p")).textContent = device.mac;
     const buttonContainer = card.appendChild(document.createElement("div"));
@@ -210,12 +208,6 @@ function handleEditSubmit(event: SubmitEvent) {
     return;
   }
 
-  if (isDuplicate(devices, "mac", normalizedMac, selectedId)) {
-    mac.setCustomValidity("Duplicate MAC Address not allowed");
-    mac.reportValidity();
-    return false;
-  }
-
   device.hostname = hostname.value.trim();
   device.ip = ip.value.trim();
   device.mac = normalizedMac;
@@ -270,10 +262,56 @@ function init(): void {
     exportDevices(devices);
   });
 
+  importButton.addEventListener("click", () => {
+    errorOutput.textContent = "";
+    fileInput.click();
+  });
+
+  importForm.addEventListener("submit", (event: SubmitEvent) => {
+    event.preventDefault();
+    if (pendingImport === null) {
+      return;
+    }
+    devices = pendingImport;
+    saveStorage(DEVICE_STORAGE_KEY, devices);
+    renderDevices(devices);
+    importDialog.close();
+  });
+
+  importDialog.addEventListener("close", () => {
+    fileInput.value = "";
+    pendingImport = null;
+  });
+
+  importCancelButton.addEventListener("click", () => {
+    importDialog.close();
+  });
+
+  fileInput.addEventListener("change", async () => {
+    const file = fileInput.files?.[0];
+    if (file === undefined) {
+      return;
+    }
+    try {
+      pendingImport = await importDevices(file);
+      const currentCount = requireElement("#current-count");
+      currentCount.textContent = String(devices.length);
+      const importCount = requireElement("#import-count");
+      importCount.textContent = String(pendingImport.length);
+      importDialog.showModal();
+    } catch (error) {
+      if (error instanceof Error) {
+        errorOutput.textContent = error.message;
+      }
+      fileInput.value = "";
+      pendingImport = null;
+    }
+  });
+
   grid.addEventListener("click", (event: PointerEvent) => {
     if (
       !(event.target instanceof HTMLButtonElement) ||
-      !event.target.matches(".delete-btn, .edit-btn")
+      !event.target.matches(".delete-btn, .edit-btn, .details-btn")
     ) {
       return;
     }
@@ -284,13 +322,22 @@ function init(): void {
     }
     const selectedId = selectedCard.dataset.id;
     if (selectedId === undefined) {
-      return;
+      throw new Error("Selected device could not be located in the inventory");
     }
+
+    const device = devices.find((device) => device.id === selectedId);
+    if (device === undefined) {
+      throw new Error("Selected device could not be located in the inventory");
+    }
+
     if (event.target.matches(".delete-btn")) {
-      deleteDevice(selectedId);
+      renderDeleteForm(device);
     }
     if (event.target.matches(".edit-btn")) {
-      editDevice(selectedId);
+      editDevice(device);
+    }
+    if (event.target.matches(".details-btn")) {
+      showDeviceDetails(device);
     }
   });
 }

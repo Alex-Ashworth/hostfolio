@@ -25,11 +25,14 @@
     </div>
     <main>
       <section class="pane">
-        <h2>Devices</h2>
+        <h2>Inventory</h2>
         <div class="buttons">
           <button type="button" id="add-btn">Add Device</button>
-          <button type="button" id="export-btn">Export Devices</button>
+          <button type="button" id="import-btn">Import Inventory</button>
+          <input type="file" accept=".json" id="file-input" hidden />
+          <button type="button" id="export-btn">Export Inventory</button>
         </div>
+        <span id="import-error" class="error-output" role="alert"></span>
         <div class="grid"></div>
       </section>
       <dialog id="add" class="device-prompt">
@@ -85,6 +88,25 @@
             <button type="button" class="cancel-btn">Cancel</button>
           </form>
         </section>
+      </dialog>
+      <dialog id="import" class="confirm-prompt">
+        <h2 class="confirm-heading">
+          Are you sure you want to import a new inventory?
+        </h2>
+        <dl id="counter-container">
+          <dt id="current-count-label">Current device count:</dt>
+          <dd id="current-count"></dd>
+          <dt id="import-count-label">Import device count:</dt>
+          <dd id="import-count"></dd>
+        </dl>
+        <span class="confirm-info">
+          Importing a new inventory will <strong>overwrite</strong> the existing
+          inventory.
+        </span>
+        <form id="import-form" class="confirm-form">
+          <button type="submit" class="submit-btn">Confirm</button>
+          <button type="button" class="cancel-btn">Cancel</button>
+        </form>
       </dialog>
     </main>
   </body>
