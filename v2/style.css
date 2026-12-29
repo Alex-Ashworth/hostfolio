@@ -52,6 +52,86 @@ body {
   gap: 8px;
 }
 
+#device-dialog {
+  border: 2px solid #005ea0;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  height: 35%;
+  width: 30%;
+}
+
+#device-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+#device-dialog > * {
+  flex-shrink: 0;
+}
+
+#dd-cancel-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+
+#dd-cancel-btn:hover {
+  background-color: #ffaeae;
+}
+
+#dd-title {
+  margin: 0;
+  padding: 0 2rem 0.75rem;
+  border-bottom: 2px solid currentColor;
+  color: #005ea0;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+#dd-info-container {
+  width: fit-content;
+  max-width: 100%;
+  margin: auto;
+  padding-block: 1rem;
+  text-align: left;
+}
+
+#dd-info {
+  display: block;
+  margin-bottom: 1.5rem;
+  font-size: 1.125rem;
+  font-weight: bold;
+  color: #3089c7;
+}
+
+#dd-info-list {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 1.25rem 3rem;
+  margin: 0;
+}
+
+#dd-info-list dt {
+  font-weight: bold;
+  color: #c4e1f6;
+}
+
+#dd-info-list dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  #dd-info-list {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+  }
+
+  #dd-info-list dd {
+    margin-bottom: 1.25rem;
+  }
+}
+
 .device-form label {
   display: inline-block;
   width: 110px;
@@ -188,6 +268,14 @@ main {
 .null-search-result {
   padding: 8px 12px;
   line-height: 1.3;
+}
+
+.search-result {
+  cursor: pointer;
+}
+
+.search-result:hover {
+  background-color: #333;
 }
 
 .search-result:not(:last-child) {

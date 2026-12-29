@@ -1,6 +1,7 @@
 import type { Device } from "./models/device.js";
 import { requireElement } from "./utils/dom.js";
 import { loadInventory } from "./inventory.js";
+import { showDeviceDetails } from "./components/deviceDetails.js";
 
 const devices = loadInventory();
 const searchInput = requireElement<HTMLInputElement>("#search-input");
@@ -58,6 +59,9 @@ function renderSearch(results: Device[]): void {
     card.appendChild(document.createElement("h4")).textContent =
       result.hostname;
     card.appendChild(document.createElement("h6")).textContent = result.ip;
+    card.addEventListener("click", (): void => {
+      showDeviceDetails(result);
+    });
   });
 }
 
