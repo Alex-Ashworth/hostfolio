@@ -1,0 +1,194 @@
+[
+  {
+    "hostname": "edge-router",
+    "ip": "192.0.2.1",
+    "mac": "02:10:00:00:00:01",
+    "id": "75a78ede-5b25-43e9-956d-e99a2dce8816"
+  },
+  {
+    "hostname": "core-switch",
+    "ip": "192.0.2.2",
+    "mac": "02:10:00:00:00:02",
+    "id": "9c985ca6-af07-4802-aa27-592de8cfbcd8"
+  },
+  {
+    "hostname": "switch-east",
+    "ip": "192.0.2.3",
+    "mac": "02:10:00:00:00:03",
+    "id": "ce8d4e6f-aa65-45b9-8954-97faa61ddce8"
+  },
+  {
+    "hostname": "switch-west",
+    "ip": "192.0.2.4",
+    "mac": "02:10:00:00:00:04",
+    "id": "123e670d-4676-4db8-a59c-a1eee9a041f5"
+  },
+  {
+    "hostname": "ap-lobby",
+    "ip": "192.0.2.5",
+    "mac": "02:10:00:00:00:05",
+    "id": "9a408f49-9f8f-41a3-9da2-ddb0b53ddec7"
+  },
+  {
+    "hostname": "ap-gallery",
+    "ip": "192.0.2.6",
+    "mac": "02:10:00:00:00:06",
+    "id": "14fda3c5-3ef5-452c-90a6-a7028a173c7a"
+  },
+  {
+    "hostname": "ap-studio",
+    "ip": "192.0.2.7",
+    "mac": "02:10:00:00:00:07",
+    "id": "7c1436a8-b8ab-49af-a7cb-d1ea525b15db"
+  },
+  {
+    "hostname": "ap-courtyard",
+    "ip": "192.0.2.8",
+    "mac": "02:10:00:00:00:08",
+    "id": "961d675e-875f-471b-949d-aeae0b77fa8b"
+  },
+  {
+    "hostname": "dns-primary",
+    "ip": "198.51.100.10",
+    "mac": "02:20:00:00:00:0A",
+    "id": "71b7fa1e-51fd-4934-9dfd-fae84a7b5aad"
+  },
+  {
+    "hostname": "dns-secondary",
+    "ip": "198.51.100.11",
+    "mac": "02:20:00:00:00:0B",
+    "id": "3ad2b63b-8f2a-4e7c-9d80-295dcad40bf2"
+  },
+  {
+    "hostname": "fileserver",
+    "ip": "198.51.100.12",
+    "mac": "02:20:00:00:00:0C",
+    "id": "54a38e2b-ecdd-4929-a732-375476ae0099"
+  },
+  {
+    "hostname": "backup-vault",
+    "ip": "198.51.100.13",
+    "mac": "02:20:00:00:00:0D",
+    "id": "8b1019d4-3be3-4f63-a011-c2cde18a0b62"
+  },
+  {
+    "hostname": "vm-catalog",
+    "ip": "198.51.100.14",
+    "mac": "02:20:00:00:00:0E",
+    "id": "2768dab4-052c-48dc-a1a1-07b1077934fd"
+  },
+  {
+    "hostname": "vm-tickets",
+    "ip": "198.51.100.15",
+    "mac": "02:20:00:00:00:0F",
+    "id": "8863c64e-cb80-46e7-a7f7-7630216f71a4"
+  },
+  {
+    "hostname": "vm-web",
+    "ip": "198.51.100.16",
+    "mac": "02:20:00:00:00:10",
+    "id": "a49fd8c5-29f9-4125-9fed-428e2e075eee"
+  },
+  {
+    "hostname": "vm-monitor",
+    "ip": "198.51.100.17",
+    "mac": "02:20:00:00:00:11",
+    "id": "a16b7bac-430c-480a-8099-c0e80a397847"
+  },
+  {
+    "hostname": "kiosk-lobby",
+    "ip": "203.0.113.20",
+    "mac": "02:30:00:00:00:14",
+    "id": "a16bb9fd-257b-464f-9621-3770f8e12db3"
+  },
+  {
+    "hostname": "kiosk-east",
+    "ip": "203.0.113.21",
+    "mac": "02:30:00:00:00:15",
+    "id": "7983a64d-69a1-4860-9f21-e5d89714741e"
+  },
+  {
+    "hostname": "kiosk-west",
+    "ip": "203.0.113.22",
+    "mac": "02:30:00:00:00:16",
+    "id": "3a2c646b-78ef-445b-b179-902e5ff03bb0"
+  },
+  {
+    "hostname": "kiosk-cafe",
+    "ip": "203.0.113.23",
+    "mac": "02:30:00:00:00:17",
+    "id": "e8c3a713-cd50-422b-af74-9b7c33645081"
+  },
+  {
+    "hostname": "display-foyer",
+    "ip": "203.0.113.24",
+    "mac": "02:30:00:00:00:18",
+    "id": "bc3a88d8-ba8c-47f7-bebc-af1a485637ff"
+  },
+  {
+    "hostname": "display-hall",
+    "ip": "203.0.113.25",
+    "mac": "02:30:00:00:00:19",
+    "id": "86bd76f2-7905-4e01-8f96-079c7cec62e1"
+  },
+  {
+    "hostname": "projector-01",
+    "ip": "203.0.113.26",
+    "mac": "02:30:00:00:00:1A",
+    "id": "7030d417-2bc1-407b-8790-1c2b181be298"
+  },
+  {
+    "hostname": "projector-02",
+    "ip": "203.0.113.27",
+    "mac": "02:30:00:00:00:1B",
+    "id": "03676767-c5ab-4385-8923-e95dc55b8b7d"
+  },
+  {
+    "hostname": "desk-reception",
+    "ip": "203.0.113.30",
+    "mac": "02:40:00:00:00:1E",
+    "id": "cf68c9fc-760d-446c-a96e-6c2e765e7a4b"
+  },
+  {
+    "hostname": "desk-curator",
+    "ip": "203.0.113.31",
+    "mac": "02:40:00:00:00:1F",
+    "id": "403f43d3-021e-45e5-a1ec-54935df256f5"
+  },
+  {
+    "hostname": "desk-archives",
+    "ip": "203.0.113.32",
+    "mac": "02:40:00:00:00:20",
+    "id": "ca11a0f9-acb2-4d8b-85d4-30ffe72964f8"
+  },
+  {
+    "hostname": "desk-studio",
+    "ip": "203.0.113.33",
+    "mac": "02:40:00:00:00:21",
+    "id": "91b5539b-e124-4c20-b4e5-4c833fbc6219"
+  },
+  {
+    "hostname": "printer-office",
+    "ip": "203.0.113.34",
+    "mac": "02:40:00:00:00:22",
+    "id": "77cba690-457b-4791-b979-330962fb1ccd"
+  },
+  {
+    "hostname": "printer-labels",
+    "ip": "203.0.113.35",
+    "mac": "02:40:00:00:00:23",
+    "id": "9b013ad5-1320-4bcc-8fc6-b62e1b40813b"
+  },
+  {
+    "hostname": "scanner-photo",
+    "ip": "203.0.113.36",
+    "mac": "02:40:00:00:00:24",
+    "id": "b827585c-1ca4-4e65-970b-a2ca7404bb4a"
+  },
+  {
+    "hostname": "scanner-film",
+    "ip": "203.0.113.37",
+    "mac": "02:40:00:00:00:25",
+    "id": "3ac8f3e6-81f0-41e7-bf5a-e0e864d302b4"
+  }
+]
