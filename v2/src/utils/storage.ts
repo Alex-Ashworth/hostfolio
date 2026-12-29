@@ -1,3 +1,5 @@
+export const DEVICE_STORAGE_KEY: string = "v2-devices";
+
 export function saveStorage(key: string, value: unknown): void {
   localStorage.setItem(key, JSON.stringify(value));
 }

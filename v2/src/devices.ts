@@ -1,13 +1,8 @@
 import type { Device } from "./models/device.js";
-import type { NewDevice } from "./models/device.js";
 import { requireElement } from "./utils/dom.js";
-import { loadStorage, saveStorage } from "./utils/storage.js";
-import {
-  isDeviceArray,
-  isValidHostname,
-  isValidIP,
-  isValidMAC,
-} from "./utils/validators.js";
+import { DEVICE_STORAGE_KEY, saveStorage } from "./utils/storage.js";
+import { loadInventory } from "./inventory.js";
+import { isValidHostname, isValidIP, isValidMAC } from "./utils/validators.js";
 
 const grid = requireElement<HTMLDivElement>(".grid");
 const addButton = requireElement<HTMLButtonElement>("#add-btn");
@@ -27,29 +22,7 @@ const editForm = requireElement<HTMLFormElement>("#edit-form");
 const editDialog = requireElement<HTMLDialogElement>("#edit");
 const editCancelButton = requireElement<HTMLButtonElement>("#edit .cancel-btn");
 
-const defaultDevices: NewDevice[] = [
-  {
-    hostname: "Test-device1",
-    ip: "1.1.1.1",
-    mac: "a1:bb:cc:11:22:33",
-  },
-  {
-    hostname: "Test-device2",
-    ip: "1.1.1.2",
-    mac: "a2:bb:cc:11:22:33",
-  },
-  {
-    hostname: "Test-device3",
-    ip: "1.1.1.3",
-    mac: "a3:bb:cc:11:22:33",
-  },
-];
-
-let devices: Device[] = defaultDevices.map((device) => ({
-  ...device,
-  id: crypto.randomUUID(),
-}));
-
+let devices = loadInventory();
 // Device functions
 function addDevice(): boolean {
   const hostname = requireElement<HTMLInputElement>("#add-form #hostname");
@@ -87,7 +60,7 @@ function addDevice(): boolean {
     mac: mac.value.trim(),
     id: id,
   });
-  saveStorage("devices", devices);
+  saveStorage(DEVICE_STORAGE_KEY, devices);
   return true;
 }
 
@@ -176,7 +149,7 @@ function handleDeleteSubmit(event: SubmitEvent) {
   event.preventDefault();
   const selectedId = deleteForm.dataset.id;
   devices = devices.filter((device) => device.id !== selectedId);
-  saveStorage("devices", devices);
+  saveStorage(DEVICE_STORAGE_KEY, devices);
   deleteDialog.close();
   renderDevices(devices);
 }
@@ -225,19 +198,14 @@ function handleEditSubmit(event: SubmitEvent) {
   device.hostname = hostname.value.trim();
   device.ip = ip.value.trim();
   device.mac = mac.value.trim();
-  saveStorage("devices", devices);
+  saveStorage(DEVICE_STORAGE_KEY, devices);
   editDialog.close();
   renderDevices(devices);
 }
 
 // Runtime
 function init(): void {
-  const storedDevices = loadStorage("devices");
-  if (isDeviceArray(storedDevices)) {
-    devices = storedDevices;
-  }
   renderDevices(devices);
-  saveStorage("devices", devices);
 
   addForm.addEventListener("submit", handleAddSubmit);
   addForm.addEventListener("input", handleValidationReset);
