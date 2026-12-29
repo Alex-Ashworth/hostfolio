@@ -1,7 +1,10 @@
 import type { Device } from "./models/device.js";
 import { requireElement } from "./utils/dom.js";
 import { loadInventory } from "./inventory.js";
-import { showDeviceDetails } from "./components/deviceDetails.js";
+import {
+  isDeviceDialogOpen,
+  showDeviceDetails,
+} from "./components/deviceDetails.js";
 
 const devices = loadInventory();
 const searchInput = requireElement<HTMLInputElement>("#search-input");
@@ -19,6 +22,9 @@ function clearSearch(): void {
 
 function handleOutsideClick(event: PointerEvent): void {
   if (!(event.target instanceof HTMLElement)) {
+    return;
+  }
+  if (event.target.closest("#device-dialog")) {
     return;
   }
   if (!searchBox.contains(event.target)) {
@@ -69,6 +75,9 @@ function main(): void {
   counter.textContent = String(devices.length);
   document.addEventListener("click", handleOutsideClick);
   document.addEventListener("keydown", (event: KeyboardEvent): void => {
+    if (event.key === "Escape" && isDeviceDialogOpen()) {
+      return;
+    }
     if (event.key === "Escape") {
       clearSearch();
     }

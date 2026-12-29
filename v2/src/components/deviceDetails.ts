@@ -61,3 +61,7 @@ export function showDeviceDetails(device: Device): void {
   elements.deviceCancelButton.textContent = "X";
   elements.card.showModal();
 }
+
+export function isDeviceDialogOpen(): boolean {
+  return elements.card.open;
+}
