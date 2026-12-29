@@ -50,3 +50,10 @@ export function isDevice(value: unknown): value is Device {
 export function isDeviceArray(value: unknown): value is Device[] {
   return Array.isArray(value) && value.every(isDevice);
 }
+
+export function isDuplicate<
+  T extends { id: string | number },
+  K extends keyof T,
+>(items: readonly T[], key: K, value: T[K], excludeId?: T["id"]): boolean {
+  return items.some((item) => item.id !== excludeId && item[key] === value);
+}

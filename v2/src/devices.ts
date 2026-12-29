@@ -2,7 +2,13 @@ import type { Device } from "./models/device.js";
 import { requireElement } from "./utils/dom.js";
 import { DEVICE_STORAGE_KEY, saveStorage } from "./utils/storage.js";
 import { loadInventory } from "./inventory.js";
-import { isValidHostname, isValidIP, isValidMAC } from "./utils/validators.js";
+import {
+  isDuplicate,
+  isValidHostname,
+  isValidIP,
+  isValidMAC,
+} from "./utils/validators.js";
+import { exportDevices } from "./utils/json.js";
 
 const grid = requireElement<HTMLDivElement>(".grid");
 const addButton = requireElement<HTMLButtonElement>("#add-btn");
@@ -22,12 +28,15 @@ const editForm = requireElement<HTMLFormElement>("#edit-form");
 const editDialog = requireElement<HTMLDialogElement>("#edit");
 const editCancelButton = requireElement<HTMLButtonElement>("#edit .cancel-btn");
 
+const exportButton = requireElement<HTMLButtonElement>("#export-btn");
+
 let devices = loadInventory();
 // Device functions
 function addDevice(): boolean {
   const hostname = requireElement<HTMLInputElement>("#add-form #hostname");
   const ip = requireElement<HTMLInputElement>("#add-form #ip");
   const mac = requireElement<HTMLInputElement>("#add-form #mac");
+  const normalizedMac = mac.value.trim().toUpperCase();
 
   if (!isValidHostname(hostname.value.trim())) {
     hostname.setCustomValidity("Invalid hostname");
@@ -41,15 +50,21 @@ function addDevice(): boolean {
     return false;
   }
 
-  if (!isValidMAC(mac.value.trim())) {
+  if (isDuplicate(devices, "ip", ip.value.trim())) {
+    ip.setCustomValidity("Duplicate IP Address not allowed");
+    ip.reportValidity();
+    return false;
+  }
+
+  if (!isValidMAC(normalizedMac)) {
     mac.setCustomValidity("Invalid MAC Address");
     mac.reportValidity();
     return false;
   }
 
-  if (devices.some((device) => device.ip === ip.value.trim())) {
-    ip.setCustomValidity("Duplicate IP Address not allowed");
-    ip.reportValidity();
+  if (isDuplicate(devices, "mac", normalizedMac)) {
+    mac.setCustomValidity("Duplicate MAC Address not allowed");
+    mac.reportValidity();
     return false;
   }
 
@@ -57,7 +72,7 @@ function addDevice(): boolean {
   devices.push({
     hostname: hostname.value.trim(),
     ip: ip.value.trim(),
-    mac: mac.value.trim(),
+    mac: normalizedMac,
     id: id,
   });
   saveStorage(DEVICE_STORAGE_KEY, devices);
@@ -102,14 +117,16 @@ function renderDevices(devices: Device[]): void {
       device.hostname;
     card.appendChild(document.createElement("p")).textContent = device.ip;
     card.appendChild(document.createElement("p")).textContent = device.mac;
-    card.appendChild(
+    const buttonContainer = card.appendChild(document.createElement("div"));
+    buttonContainer.classList.add("buttons");
+    buttonContainer.appendChild(
       Object.assign(document.createElement("button"), {
         textContent: "Edit Device",
         type: "button",
         className: "edit-btn",
       }),
     );
-    card.appendChild(
+    buttonContainer.appendChild(
       Object.assign(document.createElement("button"), {
         textContent: "Delete Device",
         type: "button",
@@ -163,6 +180,8 @@ function handleEditSubmit(event: SubmitEvent) {
   );
   const ip = requireElement<HTMLInputElement>("#edit-form #edit-ip");
   const mac = requireElement<HTMLInputElement>("#edit-form #edit-mac");
+  const normalizedMac = mac.value.trim().toUpperCase();
+
   if (device === undefined) {
     return;
   }
@@ -179,25 +198,27 @@ function handleEditSubmit(event: SubmitEvent) {
     return;
   }
 
-  if (!isValidMAC(mac.value.trim())) {
-    mac.setCustomValidity("Invalid MAC Address");
-    mac.reportValidity();
-    return;
-  }
-
-  if (
-    devices.some(
-      (device) => device.id !== selectedId && ip.value.trim() === device.ip,
-    )
-  ) {
+  if (isDuplicate(devices, "ip", ip.value.trim(), selectedId)) {
     ip.setCustomValidity("Duplicate IP Address not allowed");
     ip.reportValidity();
     return false;
   }
 
+  if (!isValidMAC(normalizedMac)) {
+    mac.setCustomValidity("Invalid MAC Address");
+    mac.reportValidity();
+    return;
+  }
+
+  if (isDuplicate(devices, "mac", normalizedMac, selectedId)) {
+    mac.setCustomValidity("Duplicate MAC Address not allowed");
+    mac.reportValidity();
+    return false;
+  }
+
   device.hostname = hostname.value.trim();
   device.ip = ip.value.trim();
-  device.mac = mac.value.trim();
+  device.mac = normalizedMac;
   saveStorage(DEVICE_STORAGE_KEY, devices);
   editDialog.close();
   renderDevices(devices);
@@ -243,6 +264,10 @@ function init(): void {
 
   editDialog.addEventListener("close", () => {
     editForm.reset();
+  });
+
+  exportButton.addEventListener("click", () => {
+    exportDevices(devices);
   });
 
   grid.addEventListener("click", (event: PointerEvent) => {
