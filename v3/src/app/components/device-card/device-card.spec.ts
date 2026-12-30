@@ -12,6 +12,12 @@ describe('DeviceCard', () => {
 
     fixture = TestBed.createComponent(DeviceCard);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('device', {
+      hostname: 'test-server',
+      ip: '192.0.2.100',
+      mac: '02:00:00:00:00:01',
+      id: crypto.randomUUID(),
+    });
     await fixture.whenStable();
   });
 
