@@ -1,0 +1,25 @@
+<div class="banner">
+  <header class="site-header">
+    <div class="title">
+      <h1>Hostfolio</h1>
+    </div>
+    <div class="navigation">
+      <nav class="nav">
+        <ul>
+          <li><a routerLink="/dashboard" routerLinkActive="active">Home</a></li>
+          <li><a routerLink="/devices" routerLinkActive="active">Devices</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="search-container">
+      <input
+        type="search"
+        id="search-input"
+        aria-label="Search devices"
+        placeholder="Search device list.."
+      />
+      <ul id="search-output"></ul>
+    </div>
+  </header>
+</div>
+<router-outlet />
