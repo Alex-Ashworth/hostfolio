@@ -1,0 +1,17 @@
+<dialog #deviceDialog id="device-dialog" (close)="onClose()">
+  <h3 id="dd-title">{{ device().hostname }}</h3>
+  <div id="dd-info-container">
+    <span id="dd-info">Network Information:</span>
+    <dl id="dd-info-list">
+      <dt id="dd-hostname-label">Hostname:</dt>
+      <dd id="dd-hostname">{{ device().hostname }}</dd>
+      <dt id="dd-ip-label">IP Address:</dt>
+      <dd id="dd-ip">{{ device().ip }}</dd>
+      <dt id="dd-mac-label">MAC Address:</dt>
+      <dd id="dd-mac">{{ device().mac }}</dd>
+      <dt id="dd-id-label">Device ID:</dt>
+      <dd id="dd-id">{{ device().id }}</dd>
+    </dl>
+  </div>
+  <button type="button" id="dd-cancel-btn" (click)="onClose()">X</button>
+</dialog>

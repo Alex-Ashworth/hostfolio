@@ -23,3 +23,7 @@
   </header>
 </div>
 <router-outlet />
+
+@if (inventory.selectedDevice(); as device) {
+  <app-device-details [device]="device" (modalClosed)="inventory.clearSelection()" />
+}
