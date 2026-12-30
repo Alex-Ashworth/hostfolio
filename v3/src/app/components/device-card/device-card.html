@@ -1,0 +1,11 @@
+<article class="device-card" [attr.data-id]="device().id">
+  <h3>
+    <button class="details-btn" (click)="selectCard()">{{ device().hostname }}</button>
+  </h3>
+  <p>{{ device().ip }}</p>
+  <p>{{ device().mac }}</p>
+  <div class="buttons">
+    <button type="button" class="edit-btn">Edit Device</button>
+    <button type="button" class="delete-btn">Delete Device</button>
+  </div>
+</article>

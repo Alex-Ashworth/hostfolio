@@ -8,7 +8,13 @@
       <button type="button" id="export-btn">Export Inventory</button>
     </div>
     <span id="import-error" class="error-output" role="alert"></span>
-    <div class="grid"></div>
+    <div class="grid">
+      @for (device of this.inventory.devices(); track device.id) {
+        <app-device-card [device]="device" (selected)="inventory.handleSelection($event)" />
+      } @empty {
+        <p>Inventory is empty.</p>
+      }
+    </div>
   </section>
   <dialog id="add" class="device-prompt">
     <section class="form-card">

@@ -1,0 +1,31 @@
+.device-card {
+  padding: 16px;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border: 2px solid #cbd5e1;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+
+.edit-btn,
+.delete-btn {
+  text-align: center;
+  width: auto;
+}
+
+.details-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: #005ea0;
+  cursor: pointer;
+}
