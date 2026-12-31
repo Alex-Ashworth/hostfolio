@@ -1,0 +1,25 @@
+<div class="search-container">
+  <input
+    #searchInput
+    type="search"
+    id="search-input"
+    placeholder="Search device list.."
+    (input)="this.searchInput.set(searchInput.value)"
+    [value]="this.searchInput()"
+    (keydown.escape)="clearSearch()"
+  />
+  <ul id="search-output">
+    @if (this.searchInput() !== '') {
+      @for (result of searchResults(); track result.id) {
+        <li class="search-result" (click)="inventory.handleSelection(result.id)">
+          <h4>{{ result.hostname }}</h4>
+          <h6>{{ result.ip }}</h6>
+        </li>
+      } @empty {
+        <li class="null-search-result">
+          <h5>No matching devices found</h5>
+        </li>
+      }
+    }
+  </ul>
+</div>
